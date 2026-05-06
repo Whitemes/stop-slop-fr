@@ -73,17 +73,36 @@ Une liste à puces signale qu'on n'a pas pris le temps de rédiger une transitio
 
 Si une idée tient en trois points, faire trois phrases reliées par une logique, pas trois puces.
 
-## Voix passive sans agent identifié
+## Affirmations sans agent identifié [Robuste]
 
-Tournure courante pour masquer l'absence de source.
+**Précision factuelle** : Reinhart et al. (2025, CMU) mesurent que GPT-4o utilise la voix passive deux fois moins que les humains. La voix passive en soi n'est donc pas un marqueur LLM. Le vrai marqueur est l'**affirmation sans source**, qu'elle soit en voix passive ou active.
 
 ❌ « Il est démontré que les pratiques agiles améliorent la productivité. »
+❌ « Les pratiques agiles améliorent la productivité. » (active mais sans source)
 
-Demander : démontré par qui ? Si la réponse manque, l'affirmation tombe.
+Demander : démontré ou affirmé par qui ? Si la réponse manque, l'affirmation tombe.
 
 ✅ « Beck et al. (2001) montrent que les pratiques agiles améliorent la productivité dans les équipes de moins de douze développeurs. »
 
-✅ Sans source : reformuler en hypothèse honnête : « Les pratiques agiles améliorent peut-être la productivité — la question reste débattue. »
+✅ Sans source disponible, reformuler en hypothèse honnête : « Les pratiques agiles améliorent peut-être la productivité ; la question reste débattue. »
+
+## Nominalisations en cascade [Robuste]
+
+Le marqueur syntaxique LLM le plus fort mesuré (Reinhart et al. 2025, Cohen's d = 1,23) est l'usage de nominalisations à la place de verbes, avec un ratio ×2,1 par rapport au texte humain.
+
+❌ « La mise en œuvre de l'optimisation des processus permet la réduction des coûts par l'amélioration de l'efficacité opérationnelle. »
+✅ « Optimiser les processus réduit les coûts en améliorant l'efficacité. »
+
+**Règle** : si une phrase contient trois substantifs en `-tion`, `-ment`, `-ance`, `-ence` reliés par des prépositions, la réécrire avec des verbes.
+
+## Clauses participiales présentes empilées [Robuste]
+
+Reinhart et al. (2025) mesurent un ratio ×5,3 (Cohen's d = 1,38) pour les clauses participiales présentes dans GPT-4o par rapport au texte humain. C'est le marqueur syntaxique le plus discriminant.
+
+❌ « L'entreprise, déployant une nouvelle stratégie, visant à conquérir de nouveaux marchés, mobilisant des ressources importantes, a connu une croissance rapide. »
+✅ « L'entreprise a déployé une nouvelle stratégie pour conquérir de nouveaux marchés. Elle y a mobilisé des ressources importantes et a connu une croissance rapide. »
+
+**Règle** : pas plus d'une participiale présente par phrase. Si la phrase en contient deux, en transformer une en proposition principale.
 
 ## Plans-types annoncés en introduction
 
@@ -93,13 +112,7 @@ Les plans scolaires annoncés explicitement signalent un texte produit par recet
 
 Ce que voit le correcteur : le plan est sur la page de table des matières. Le répéter en introduction est redondant et donne un ton scolaire.
 
-✅ Une introduction efficace pose :
-1. Le contexte concret du sujet (3-4 phrases)
-2. Le problème ou la tension à résoudre (1-2 phrases)
-3. La problématique formulée précisément (1 phrase, souvent interrogative)
-4. La démarche de réponse (1 phrase, sans annoncer les sous-parties)
-
-L'enchaînement vers la suite se fait par la logique du raisonnement, pas par une annonce de plan.
+Une introduction efficace pose le contexte concret en trois ou quatre phrases denses, formule la tension à résoudre, énonce la problématique en une phrase (souvent interrogative), puis indique la démarche de réponse sans annoncer les sous-parties. L'enchaînement vers la suite se fait par la logique du raisonnement, pas par une annonce de plan.
 
 ## Paragraphes-clones
 
@@ -161,3 +174,21 @@ Une transition efficace fait avancer la pensée :
 ✅ « X repose sur l'hypothèse Y, qu'il faut désormais examiner. »
 
 La transition justifie l'ordre des parties par la logique, pas par la chronologie de lecture.
+
+## Métriques mesurables [pour le futur script de validation]
+
+Les seuils ci-dessous sont des cibles initiales à calibrer sur un corpus étudiant français. Ils s'inspirent des mesures peer-reviewed sur l'anglais (Reinhart 2025, Juzek & Ward 2025, GPTZero) ; aucun corpus français peer-reviewed équivalent n'existe à ce jour.
+
+| Métrique | Seuil initial | Méthode |
+|---|---|---|
+| Écart-type de longueur des phrases | > 8 mots | spaCy `fr_core_news_lg`, segmentation par phrase |
+| Pourcentage de phrases courtes (< 11 mots) | présence requise | spaCy |
+| Pourcentage de phrases longues (> 34 mots) | présence requise | spaCy |
+| Connecteurs formels par 1 000 mots | < 25 | regex sur liste `phrases.md` |
+| Paragraphes commençant par un connecteur | < 25 % | segmentation Markdown |
+| Adverbes en `-ment` par 1 000 mots | < 15 | spaCy POS + regex |
+| Triades explicites par section | < 2 | regex sur "D'abord/Ensuite/Enfin", "trois X" |
+| Tirets cadratins parenthétiques | 0 | regex Unicode `—` |
+| Densité de nominalisations | < ratio ×1,5 humain | spaCy POS sur suffixes `-tion/-ment/-ance/-ence` |
+
+**Important** : ces métriques diagnostiquent une "surface LLM-like", pas une preuve d'usage d'IA. Le skill ne formule jamais d'accusation.

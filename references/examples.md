@@ -14,7 +14,7 @@ Douze paires couvrant les contextes-types d'un parcours étudiant français. Les
 
 ### ✅ Après
 
-> Ce stage de quatre mois s'est déroulé chez XYZ, agence de marketing digital de douze salariés à Lyon, au sein de l'équipe Acquisition payante. Mes deux missions principales — refonte des campagnes Google Ads d'un client e-commerce (budget mensuel : 18 000 €) et industrialisation du reporting hebdomadaire pour cinq comptes — m'ont confronté à un écart entre les méthodes enseignées en master et les pratiques d'agence. Ce rapport interroge la portée de cet écart : les méthodes académiques sont-elles inadaptées au rythme de l'agence, ou les agences gagneraient-elles à structurer davantage leur démarche ? La réponse mobilise mes observations sur ces quatre mois et trois entretiens menés avec des collègues seniors.
+> Ce stage de quatre mois s'est déroulé chez XYZ, agence de marketing digital de douze salariés à Lyon, au sein de l'équipe Acquisition payante. Mes deux missions principales étaient la refonte des campagnes Google Ads d'un client e-commerce (budget mensuel : 18 000 €) et l'industrialisation du reporting hebdomadaire pour cinq comptes. Elles m'ont confronté à un écart entre les méthodes enseignées en master et les pratiques d'agence. Ce rapport interroge la portée de cet écart : les méthodes académiques sont-elles inadaptées au rythme de l'agence, ou les agences gagneraient-elles à structurer davantage leur démarche ? La réponse mobilise mes observations sur ces quatre mois et trois entretiens menés avec des collègues seniors.
 
 ---
 
@@ -42,7 +42,7 @@ Douze paires couvrant les contextes-types d'un parcours étudiant français. Les
 
 ### ✅ Après
 
-> Première mission : refonte des campagnes Google Ads du client A (e-commerce textile, budget 18 000 € / mois). Diagnostic initial réalisé en semaine 2 — coût par acquisition à 47 €, contre 28 € visés. J'ai restructuré le compte en passant de quatre campagnes génériques à douze campagnes par catégorie de produit, ajouté des audiences de remarketing à 7, 14 et 30 jours, et introduit une enchère cible CPA. Au bout de six semaines, le coût par acquisition est descendu à 31 €, soit -34 % par rapport à l'état initial.
+> Première mission : refonte des campagnes Google Ads du client A (e-commerce textile, budget 18 000 € / mois). Le diagnostic initial a été réalisé en semaine 2 : coût par acquisition à 47 €, alors que la cible était de 28 €. J'ai restructuré le compte en passant de quatre campagnes génériques à douze campagnes par catégorie de produit, ajouté des audiences de remarketing à 7, 14 et 30 jours, et introduit une enchère cible CPA. Au bout de six semaines, le coût par acquisition est descendu à 31 €, soit -34 % par rapport à l'état initial.
 
 ---
 
@@ -98,7 +98,7 @@ Douze paires couvrant les contextes-types d'un parcours étudiant français. Les
 
 ### ✅ Après
 
-> Trois apprentissages concrets ressortent de ce stage. D'abord, lire un compte Google Ads en moins de quinze minutes et identifier les trois leviers d'optimisation prioritaires : cette compétence m'était inconnue avant le stage et m'a demandé environ trois semaines à consolider. Ensuite, animer une réunion client mensuelle avec un dirigeant de PME — exercice de pédagogie technique que la formation universitaire n'aborde pas. Enfin, l'usage de Looker Studio pour automatiser des reportings, là où je travaillais auparavant sous Excel. À l'inverse, mes attentes en matière de méthodologie de test A/B n'ont pas été satisfaites : l'agence procède à l'instinct plus qu'à la donnée, et je n'ai pas réussi à instaurer de protocole formalisé.
+> Trois apprentissages concrets sont restés du stage. Lire un compte Google Ads en moins de quinze minutes et identifier les leviers d'optimisation prioritaires : compétence inconnue avant le stage, consolidée en trois semaines environ. Animer une réunion mensuelle avec un dirigeant de PME m'a demandé un travail de pédagogie technique que la formation universitaire n'aborde pas. L'usage de Looker Studio a remplacé Excel pour les reportings automatisés. À l'inverse, mes attentes en matière de méthodologie A/B test n'ont pas été satisfaites : l'agence procède à l'instinct plus qu'à la donnée, et je n'ai pas réussi à formaliser de protocole.
 
 ---
 
@@ -112,7 +112,7 @@ Douze paires couvrant les contextes-types d'un parcours étudiant français. Les
 
 ### ✅ Après
 
-> Le mémoire répond partiellement à la problématique de départ. Sur les trois hypothèses formulées en introduction, deux sont confirmées (H1 et H3) et une infirmée (H2). Les entretiens font apparaître un facteur qui n'avait pas été anticipé dans le modèle initial : la qualité de la relation au manager direct, qui pèse plus que les politiques RH formelles dans l'engagement déclaré. Cette piste mériterait d'être testée sur un échantillon plus large que les sept DRH interrogés ici, en interrogeant également les collaborateurs eux-mêmes — ce que les contraintes de calendrier du master n'ont pas permis.
+> Le mémoire répond partiellement à la problématique de départ. Sur les trois hypothèses formulées en introduction, deux sont confirmées (H1 et H3) et une infirmée (H2). Les entretiens font apparaître un facteur qui n'avait pas été anticipé dans le modèle initial : la qualité de la relation au manager direct, qui pèse plus que les politiques RH formelles dans l'engagement déclaré. Cette piste mériterait d'être testée sur un échantillon plus large que les sept DRH interrogés ici, en interrogeant également les collaborateurs eux-mêmes. Les contraintes de calendrier du master n'ont pas permis cette extension.
 
 ---
 
@@ -168,7 +168,7 @@ Douze paires couvrant les contextes-types d'un parcours étudiant français. Les
 
 ### ✅ Après
 
-> Ce mémoire interroge la pertinence du modèle hybride dans les ETI françaises de services. Trois ans après la généralisation du télétravail, les politiques internes oscillent entre obligation de présence (deux à trois jours sur site) et flexibilité totale, sans que les directions parviennent à justifier le choix par autre chose qu'un compromis empirique. À partir de sept entretiens et d'une enquête quantitative (n=147) menés dans le secteur bancaire, le mémoire teste trois hypothèses sur les déterminants de la satisfaction et de la productivité en mode hybride. Deux sont confirmées, une est infirmée, et un facteur non anticipé — la qualité de la relation au manager direct — apparaît comme dominant.
+> Ce mémoire interroge la pertinence du modèle hybride dans les ETI françaises de services. Trois ans après la généralisation du télétravail, les politiques internes oscillent entre obligation de présence (deux à trois jours sur site) et flexibilité totale, sans que les directions parviennent à justifier le choix par autre chose qu'un compromis empirique. À partir de sept entretiens et d'une enquête quantitative (n=147) menés dans le secteur bancaire, le mémoire teste trois hypothèses sur les déterminants de la satisfaction et de la productivité en mode hybride. Deux sont confirmées, une est infirmée, et un facteur non anticipé, la qualité de la relation au manager direct, apparaît comme dominant.
 
 ---
 
@@ -181,4 +181,4 @@ Pour chaque section de votre rendu :
 3. Réécrire en s'inspirant de la version « après » sans la copier mot pour mot
 4. Vérifier sur la grille de scoring de [SKILL.md](../SKILL.md)
 
-Les versions « après » ne sont pas des modèles à plagier. Elles montrent ce que produit une réécriture qui applique les règles du skill. Votre voix d'étudiant doit transparaître — c'est précisément ce que la version « avant » écrase.
+Les versions « après » ne sont pas des modèles à plagier. Elles montrent ce que produit une réécriture qui applique les règles du skill. Votre voix d'étudiant doit transparaître. C'est précisément ce que la version « avant » écrase.

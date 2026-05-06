@@ -5,11 +5,43 @@ description: Élimine les marqueurs IA dans les rendus académiques français �
 
 # stop-slop-fr
 
-Skill de relecture pour rendus écrits étudiants en français. Cible les tics de Claude/GPT qui font perdre des points : phrases creuses, connecteurs en surdose, généralités sans source, plans annoncés à la chaîne.
+Skill de relecture pour rendus écrits étudiants en français. Cible les marqueurs de surface qui font perdre des points à la relecture humaine : phrases creuses, connecteurs en surdose, généralités sans source, plans annoncés à la chaîne.
+
+**Ce que ce skill fait** : il améliore la voix d'un texte que l'auteur a réellement écrit, pour qu'elle ne déclenche pas les signaux que les correcteurs humains et les détecteurs automatiques associent à un texte généré.
+
+**Ce que ce skill ne fait pas** : il ne contourne pas les détecteurs commerciaux (GPTZero, Compilatio, Turnitin). Aucun outil ne garantit l'invisibilité aux détecteurs en 2026. Krishna et al. (2023, NeurIPS) montrent même que les détecteurs mesurent la fluidité statistique, pas la paternité intellectuelle. Pour un rendu universitaire, l'usage honnête est de rédiger soi-même puis d'utiliser ce skill comme grille de relecture.
 
 ## Principe directeur
 
 Un correcteur reconnaît un texte produit par IA en trois lignes. Les marqueurs ne sont pas dans la grammaire — ils sont dans le **rythme**, la **densité** et la **voix**. Ce skill traque ces marqueurs.
+
+## Niveaux de preuve
+
+Les marqueurs traités par ce skill ne se valent pas. Trois niveaux, à pondérer lors de la révision.
+
+**Robuste** — études peer-reviewed avec mesures chiffrées, applicables aux sorties LLM en général :
+- Mots anglais excédentaires (Juzek & Ward 2025, Kobak et al. 2024)
+- Faible variance de longueur des phrases (burstiness GPTZero)
+- Nominalisations ×2,1 et clauses participiales présentes ×5,3 par rapport au texte humain (Reinhart et al. 2025, CMU)
+
+**Plausible** — signaux qualitatifs convergents, non quantifiés sur corpus français peer-reviewed :
+- Connecteurs formels en surdose (par ailleurs, en outre, dès lors, ainsi)
+- Formules métadiscursives stéréotypées (il convient de noter, il est important de souligner)
+- Triades systématiques (3 items à chaque paragraphe)
+- Conclusions formulaïques (en somme, en définitive, pour conclure)
+- Plans annoncés mécaniquement en introduction
+- Calques de l'anglais (mettre en lumière, basé sur, adresser un problème)
+
+**Anecdotique** — signal perceptif fort pour un correcteur humain, preuve académique faible :
+- Adverbes en `-ment` en cascade
+- Tirets cadratins (—) en parenthétique stylé en français
+- Guillemets droits `"..."` au lieu de chevrons `«...»`
+- Apostrophes droites au lieu de courbes
+- Ponctuation typographique parfaite et systématique (artefact de copier-coller LLM non post-traité)
+
+Le skill traite les trois niveaux, mais formule ses retours en distinguant lequel s'applique. Un détecteur automatique repose sur les marqueurs robustes ; un correcteur humain s'arrête souvent sur des marqueurs anecdotiques.
+
+**Lacune assumée** : aucune étude peer-reviewed n'établit à ce jour les marqueurs LLM spécifiques au français académique. Les listes françaises de ce skill sont des hypothèses convergentes issues de retours d'enseignants (Le Monde Campus, Le Figaro Étudiant, GPTZero FR) et de l'audit qualitatif de sorties Claude/GPT, pas des fréquences mesurées.
 
 ## Règles fondamentales
 
@@ -108,7 +140,7 @@ Avant de rendre le document, passer le texte au crible :
 - [ ] Pas de listes à puces dans le corps rédigé (réserver aux annexes)
 - [ ] Pas de triade systématique (3 items à chaque paragraphe)
 - [ ] Pas de conclusion en « En somme » / « En définitive » / « Pour conclure »
-- [ ] Voix passive avec agent ou supprimée
+- [ ] Pas de nominalisations en cascade ni de clauses participiales présentes empilées
 - [ ] Données chiffrées présentes là où c'est possible
 - [ ] Description et analyse séparées (rapport de stage)
 - [ ] Vocabulaire spécifique à la discipline, pas de jargon générique
@@ -120,7 +152,7 @@ Cinq dimensions, notées de 0 à 10 chacune. Total sur 50.
 | Dimension | Question de contrôle | Note |
 |---|---|---|
 | Précision | Les affirmations reposent-elles sur des données concrètes ou sur des généralités ? | /10 |
-| Rythme | Les phrases varient-elles en longueur et en construction, ou suivent-elles une cadence mécanique ? | /10 |
+| Rythme | Les phrases varient-elles en longueur et en construction (variance de longueur, dite *burstiness*), ou suivent-elles une cadence mécanique ? | /10 |
 | Registre | Le ton est-il académique sans pompe ni jargon creux ? | /10 |
 | Authenticité | Reconnaît-on une voix d'étudiant qui pense, ou une voix de LLM lissée ? | /10 |
 | Densité | Combien de mots peut-on couper sans rien perdre ? | /10 |
