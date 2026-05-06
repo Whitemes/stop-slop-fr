@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Skill: Claude](https://img.shields.io/badge/Claude-Skill-7C3AED)](https://docs.claude.com)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](./CHANGELOG.md)
 
 Skill de relecture pour étudiants français : élimine les marqueurs IA dans les rendus écrits académiques.
 
@@ -39,7 +39,10 @@ stop-slop-fr/
 ├── references/
 │   ├── phrases.md        ← expressions à bannir
 │   ├── structures.md     ← structures à éviter
-│   └── examples.md       ← 12 paires avant / après
+│   ├── examples.md       ← 12 paires avant / après
+│   ├── markers-en.md     ← mots anglais excédentaires sourcés
+│   └── metrics.md        ← métriques mesurables (script Python futur)
+├── CHANGELOG.md          ← historique des versions
 ├── README.md             ← ce fichier
 └── LICENSE               ← MIT
 ```
@@ -188,10 +191,29 @@ en priorité dans mes prochains rendus.
 - Le skill ne corrige pas l'orthographe ni la grammaire : utiliser un correcteur dédié (Antidote, LanguageTool) en complément.
 - La grille de scoring est qualitative. Deux relectures peuvent attribuer des notes différentes ; le seuil de 35/50 sert d'alerte, pas de verdict.
 
+## Lacunes assumées
+
+Ce skill repose sur la littérature peer-reviewed disponible à mai 2026. Plusieurs limites doivent être déclarées explicitement :
+
+1. **Aucune étude peer-reviewed ne quantifie les marqueurs LLM spécifiques au français académique.** Les listes françaises de ce skill sont des hypothèses convergentes (retours d'enseignants, audit qualitatif), pas des fréquences mesurées. Les listes anglaises (`markers-en.md`) sont, elles, sourcées sur Juzek & Ward 2025, Reinhart et al. 2025, Kobak et al. 2024.
+
+2. **Aucune évaluation indépendante de Compilatio Magister+** sur taux de faux positifs et de faux négatifs en français académique étudiant n'est publiquement disponible.
+
+3. **Pas de seuil quantifié validé pour la densité de connecteurs ni pour la symétrie des paragraphes en français.** Les seuils du fichier `metrics.md` sont des hypothèses à calibrer.
+
+4. **Pas de liste validée d'adverbes en `-ment` spécifiquement LLM en français.** La section correspondante de `phrases.md` est marquée [Anecdotique].
+
+## Limites du skill
+
+- Ce skill ne contourne aucun détecteur commercial. Krishna et al. (2023, NeurIPS) montrent que les détecteurs mesurent la fluidité statistique, pas la paternité ; les humanizers commerciaux atteignent 87-94 % de bypass rates en 2026, ce qui dit moins de leur efficacité que de la fragilité fondamentale des détecteurs.
+- Les détecteurs IA actuels (GPTZero, Originality, Turnitin, Compilatio) ont des taux de faux positifs documentés sur texte humain natif et non-natif (Liang et al. 2023 mesurent jusqu'à 61 % de faux positifs sur essais d'étudiants non-natifs).
+- L'usage attendu : rédiger soi-même, puis utiliser ce skill comme grille de relecture pour passer la révision humaine d'un correcteur. Pas pour "humaniser" un texte intégralement généré.
+- Pour les rendus universitaires, vérifier la charte d'usage de l'IA de l'établissement avant publication.
+
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
 
 ## Crédits
 
-Skill inspiré de [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) (MIT) — adapté pour l'écriture académique française par [Whitemes](https://whitemes.dev).
+Skill inspiré de [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) (MIT), adapté pour l'écriture académique française par [Whitemes](https://whitemes.dev).

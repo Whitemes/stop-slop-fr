@@ -2,7 +2,9 @@
 
 Liste des expressions qui signalent un texte produit ou retouché par IA. Chaque entrée comprend la phrase à couper, la raison, et un remplacement quand il existe.
 
-## Connecteurs en surdose
+> Chaque section indique son niveau de preuve : **[Robuste]**, **[Plausible]**, ou **[Anecdotique]**. Voir `SKILL.md` § "Niveaux de preuve" pour le détail.
+
+## Connecteurs en surdose [Plausible]
 
 Les modèles de langage déposent un connecteur logique au début d'un paragraphe sur deux. Un correcteur humain le repère immédiatement.
 
@@ -21,7 +23,7 @@ Les modèles de langage déposent un connecteur logique au début d'un paragraph
 | « Toutefois » (en série) | Idem | Idem |
 | « Cela étant dit » | Tic de transition vide | Couper |
 
-## Adverbes creux
+## Adverbes creux [Anecdotique]
 
 Les adverbes en `-ment` sont la signature des LLM en français. Ils gonflent la phrase sans rien ajouter.
 
@@ -38,7 +40,7 @@ Les adverbes en `-ment` sont la signature des LLM en français. Ils gonflent la 
 | « pleinement » | Couper |
 | « significativement » (sans test statistique) | Couper ou citer le test |
 
-## Formules creuses
+## Formules creuses [Plausible]
 
 Expressions toutes faites qui meublent sans rien dire.
 
@@ -60,7 +62,7 @@ Expressions toutes faites qui meublent sans rien dire.
 | « paradigme » (hors contexte épistémologique précis) | Mot-piège, souvent mal employé |
 | « écosystème » (hors biologie ou économie numérique précise) | Métaphore galvaudée |
 
-## Ouvertures-clichés
+## Ouvertures-clichés [Plausible]
 
 À proscrire dans les introductions, partout en fait.
 
@@ -76,7 +78,7 @@ Expressions toutes faites qui meublent sans rien dire.
 
 Une introduction commence par le problème, pas par un panorama.
 
-## Méta-commentaires
+## Méta-commentaires [Plausible]
 
 Phrases qui parlent du texte au lieu de le faire avancer. À couper systématiquement.
 
@@ -94,7 +96,7 @@ Phrases qui parlent du texte au lieu de le faire avancer. À couper systématiqu
 
 L'unique méta-commentaire toléré est la formulation de la problématique en fin d'introduction.
 
-## Faux balancements
+## Faux balancements [Plausible]
 
 Quand le contenu ne justifie pas la structure binaire.
 
@@ -107,7 +109,7 @@ Quand le contenu ne justifie pas la structure binaire.
 
 Vérifier que la structure binaire correspond à une vraie opposition ou complémentarité dans les faits.
 
-## Affirmations sans source
+## Affirmations sans source [Robuste, retour enseignants]
 
 Bannir absolument :
 
@@ -122,7 +124,7 @@ Bannir absolument :
 | « la recherche montre que » (sans référence) | Citer ou supprimer |
 | « des chercheurs ont mis en évidence » | Lesquels, où, quand |
 
-## Quantifieurs flous
+## Quantifieurs flous [Robuste, retour enseignants]
 
 À remplacer par des chiffres ou à supprimer.
 
@@ -136,7 +138,7 @@ Bannir absolument :
 | « divers » (en flou) | Lister ou compter |
 | « plusieurs » (en flou) | Idem |
 
-## Verbes faibles
+## Verbes faibles [Plausible]
 
 Verbes passe-partout qui diluent la phrase.
 
@@ -150,7 +152,7 @@ Verbes passe-partout qui diluent la phrase.
 | « être à même de » | « pouvoir » |
 | « avoir tendance à » | Décrire l'action directement |
 
-## Pléonasmes IA fréquents
+## Pléonasmes IA fréquents [Plausible]
 
 Doublons que les modèles produisent par habitude statistique.
 
@@ -163,7 +165,7 @@ Doublons que les modèles produisent par habitude statistique.
 | « se révéler être » | Idem |
 | « apparaître comme étant » | « apparaître » suffit |
 
-## Tournures de remplissage
+## Tournures de remplissage [Plausible]
 
 Phrases qui remplissent l'espace sans porter d'information.
 
@@ -173,3 +175,22 @@ Phrases qui remplissent l'espace sans porter d'information.
 - « En d'autres termes » (si la phrase précédente était claire)
 - « Il va sans dire que » (alors si ça va sans dire, ne le dire pas)
 - « Comme chacun sait » (parler pour le lecteur)
+
+## Anglicismes et calques [Plausible]
+
+Les LLM transposent des structures anglaises sans adaptation française. Ces calques sonnent faux pour un correcteur francophone.
+
+| À bannir | Origine | Remplacement |
+|---|---|---|
+| « adresser un problème » | *to address an issue* | « traiter », « aborder », « résoudre » |
+| « supporter une fonctionnalité » | *to support a feature* | « prendre en charge », « gérer » |
+| « impacter » | *to impact* | « affecter », « influencer », « peser sur » |
+| « basé sur » (en abus) | *based on* | « fondé sur », « à partir de », « selon » |
+| « versus » | *vs.* | « par rapport à », « contre », « face à » |
+| « en termes de » (en abus) | *in terms of* | Reformuler avec un substantif |
+| « au final » | *in the end* | « finalement », « au bout du compte » |
+| « initier un projet » | *to initiate* | « lancer », « démarrer » |
+| « réaliser que » | *to realize* | « se rendre compte que », « comprendre » |
+| « définitivement » (= certainement) | *definitely* | « certainement », « sans doute » |
+| « éventuellement » (= finalement) | *eventually* (faux ami) | « finalement », « à terme » |
+| « adresser une question » (au sens traiter) | *to address* | « traiter », « répondre à » |
